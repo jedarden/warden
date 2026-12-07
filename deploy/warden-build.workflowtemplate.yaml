@@ -1,5 +1,7 @@
 # Argo WorkflowTemplate to build + push the warden image.
-# Belongs in declarative-config at k8s/iad-ci/argo-workflows/ (ArgoCD syncs it).
+# HISTORICAL: was synced to declarative-config k8s/iad-ci/argo-workflows/; iad-ci is
+# retired (2026-12-08). Do not re-apply. Build status: ci-move-list.md row 52
+# (proposed RETIRE, declarat-33d4f455); a port uses the ardenone-cluster ci lane.
 # Docker build -> ronaldraygun/warden, tagged with the repo's VERSION file (semver)
 # per declarative-config/k8s/CLAUDE.md rule 8 — never :latest-only, never a bare
 # digest/SHA tag in the manifest. Bump VERSION as part of the commit that changes

@@ -182,8 +182,10 @@ recorded above.
 
 New releases: bump `VERSION` in the commit that changes the code, push it,
 and push tag `vX.Y.Z` on that commit while it is still main's tip — the tag
-fires `warden-build-sensor` in iad-ci, which builds main's tip
-(`release-version.py` takes `VERSION` when the tip raised it).
+fired `warden-build-sensor` in iad-ci, which built main's tip
+(`release-version.py` takes `VERSION` when the tip raised it). **iad-ci is
+retired (2026-12-08); there is no build path until move-list row 52 is
+resolved (proposed RETIRE, declarat-33d4f455) — see `deploy/README.md`.**
 
 ## Fire drill (historical procedure; blocked)
 

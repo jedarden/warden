@@ -19,7 +19,9 @@ manifest in `declarative-config`, commit, push, let ArgoCD sync.
 - `warden-spot-guard-externalsecret.yaml` — Spot price guard inputs from OpenBao by reference: the main-org refresh token and the existing ntfy paging topic (`docs/notes/spot-price-guard.md`).
 - `spot-guard-rbac.yaml` — ServiceAccount `warden` plus a Role limited to the guard's state ConfigMap (`warden-spot-guard-state`).
 - `docker-hub-registry-externalsecret.yaml` — image pull credentials from OpenBao (populated; SecretSynced verified live 2026-09-16).
-- `warden-build.workflowtemplate.yaml` — Argo WorkflowTemplate, landed in `declarative-config` at `k8s/iad-ci/argo-workflows/warden-build-workflowtemplate.yml` (with the workflow-level `activeDeadlineSeconds` backstop; publishes only the semver tag, no `:latest`).
+- `warden-build.workflowtemplate.yaml` — historical copy of the retired iad-ci Argo WorkflowTemplate, landed in `declarative-config` at `k8s/iad-ci/argo-workflows/warden-build-workflowtemplate.yml` (with the workflow-level `activeDeadlineSeconds` backstop; publishes only the semver tag, no `:latest`).
+
+**CI status (2026-12-07):** iad-ci is retired (unschedulable since 2026-11-30, hard stop 2026-12-08 17:00 CT), so `warden-build-sensor` no longer builds anything. The warden build is move-list row 52 in `declarative-config/docs/spot-exit/ci-move-list.md`: **proposed RETIRE** (its consumer rs-manager/warden is RETIRE in the Spot-exit PLAN), awaiting operator approval, tracked by `declarat-33d4f455`. If kept, it is ported to the ardenone-cluster Argo Workflows `ci` lane (shared `container-build` via the ci-generic Sensor and a Forgejo push webhook to `https://webhooks-ardenone-cluster.ardenone.com/ci-push`; see `declarative-config/docs/spot-exit/ci-skeleton.md`), not as a per-repo template.
 
 rs-manager has no SealedSecrets controller — every secret here is an
 `ExternalSecret` sourced from rs-manager's own in-cluster OpenBao via the
@@ -33,8 +35,8 @@ cluster uses (see `armor`, `traefik-forward-auth`, etc. in declarative-config).
    which `deployment.yaml`'s `WARDEN_ALLOWED_SERVER_CLASSES` now matches.
 2. ~~Build the image~~ — `ronaldraygun/warden:0.2.0` was built by
    `warden-build-manual-6splp` and deployed on 2026-09-22. Since 2026-10-11
-   builds are declarative: pushing a release tag `vX.Y.Z` on Forgejo fires
-   `warden-build-sensor` (iad-ci); `0.3.0` was built by `warden-build-gfggr`
+   builds were declarative: pushing a release tag `vX.Y.Z` on Forgejo fired
+   `warden-build-sensor` (iad-ci, now retired; see CI status above); `0.3.0` was built by `warden-build-gfggr`
    from tag `v0.3.0` and deployed the same day (price guard, dry-run first,
    then writes).
 3. ~~Populate the two not-yet-stored OpenBao paths~~ — done (caller-tokens
